@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+:root{
+    --dark-green:#1f4f3a;
+    --light-green:#2ecc71;
+    --neon:#c6ff00;
+    --bg:#f6f9f7;
+    --card:#ffffff;
+}
+
+/* ====== GLOBAL ====== */
+body{background:var(--bg);}
+.section{padding:90px 50px;}
+h1{font-size:48px;color:var(--dark-green);}
+h2{font-size:36px;color:var(--dark-green);}
+p{color:#555;line-height:1.7}
+
+/* ====== TOP STRIP ====== */
+.top-strip{
+    background:var(--dark-green);
+    color:white;
+    padding:8px 40px;
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+}
+
+/* ====== HERO ====== */
+.hero{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:60px;
+    align-items:center;
+    padding:90px 60px;
+    background:white;
+}
+
+.hero-badge{
+    background:#eafff2;
+    display:inline-block;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:14px;
+    color:var(--dark-green);
+    margin-bottom:20px;
+}
+
+.hero-actions button{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin-right:15px;
+    font-weight:600;
+}
+
+.primary{
+    background:linear-gradient(to right,var(--dark-green),var(--light-green));
+    color:white;
+}
+
+.secondary{
+    background:#f0f0f0;
+    color:#333;
+}
+
+.hero-img{
+    position:relative;
+}
+
+.hero-img img{
+    width:100%;
+    border-radius:30px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.2);
+}
+
+/* ====== SERVICES STRIP ====== */
+.service-strip{
+    background:var(--dark-green);
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:space-around;
+    font-weight:500;
+}
+
+/* ====== HOW IT WORKS ====== */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    margin-top:50px;
+}
+
+.card{
+    background:var(--card);
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.12);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card span{
+    font-size:45px;
+}
+
+/* ====== CAMERA ====== */
+.camera-box{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+    margin-top:60px;
+}
+
+.camera-box img{
+    width:100%;
+    border-radius:25px;
+    border:4px solid var(--dark-green);
+    background:black;
+}
+
+.result{
+    background:rgba(255,255,255,0.9);
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.15);
+}
+
+/* ====== STATS ====== */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+    text-align:center;
+    margin-top:60px;
+}
+
+.stat{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+}
+
+.stat h3{
+    font-size:34px;
+    color:var(--dark-green);
+}
+
+/* ====== REVIEWS ====== */
+.review{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+.review::before{
+    content:"★★★★★";
+    color:#ffc107;
+    display:block;
+    margin-bottom:10px;
+}
+</style>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <div class="hero-badge">🤖 AI Vision Platform</div>
+        <h1>Empowering Human Insight with <br>AI Vision Intelligence</h1>
+        <p>
+            Analyze gender, age group, and emotional state using advanced
+            computer vision and deep learning models in real time.
+        </p>
+
+        <div class="hero-actions">
+            <button class="primary" onclick="startCamera()">Start Camera</button>
+            <button class="secondary" onclick="stopCamera()">Stop</button>
+        </div>
+    </div>
+
+    <div class="hero-img">
+        <img id="video">
+    </div>
+</section>
+
+<!-- SERVICES STRIP -->
+<div class="service-strip">
+    <div>🧠 Emotion Analysis</div>
+    <div>📊 Age Prediction</div>
+    <div>👤 Gender Detection</div>
+    <div>📈 Real-Time AI</div>
+</div>
+
+<!-- CAMERA RESULT -->
+<section class="section">
+    <h2>Live Prediction Output</h2>
+
+    <div class="camera-box">
+        <div></div>
+
+        <div class="result">
+            <h3>Prediction Summary</h3>
+            <p id="gender">Gender: -</p>
+            <p id="age">Age: -</p>
+            <p id="mood">Mood: -</p>
+            <br>
+            <a href="/download" class="primary" style="padding:12px 25px;border-radius:25px;color:white;text-decoration:none;">
+                Download PNG
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:#f2f8f5">
+    <h2>How It Works</h2>
+    <div class="grid">
+        <div class="card"><span>📸</span><h3>Face Detection</h3><p>MediaPipe identifies facial landmarks.</p></div>
+        <div class="card"><span>🧠</span><h3>AI Processing</h3><p>Deep neural networks analyze features.</p></div>
+        <div class="card"><span>📈</span><h3>Prediction</h3><p>Accurate demographic & emotion output.</p></div>
+        <div class="card"><span>💾</span><h3>Export</h3><p>Save insights instantly.</p></div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="section">
+    <h2>Platform Impact</h2>
+    <div class="stats">
+        <div class="stat"><h3>3K+</h3><p>Detections</p></div>
+        <div class="stat"><h3>95%</h3><p>Accuracy</p></div>
+        <div class="stat"><h3>200+</h3><p>Users</p></div>
+        <div class="stat"><h3>24/7</h3><p>Real-Time</p></div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" style="background:#fdf6ed">
+    <h2>What Users Say</h2>
+    <div class="grid">
+        <div class="review">Excellent UI and strong AI output.<br><b>— Recruiter</b></div>
+        <div class="review">Perfect final-year CV project.<br><b>— Student</b></div>
+        <div class="review">Very smooth real-time detection.<br><b>— AI Engineer</b></div>
+    </div>
+</section>
+
+<script>
+function startCamera(){
+    document.getElementById("video").src="/video_feed";
+}
+function stopCamera(){
+    document.getElementById("video").src="";
+}
+setInterval(()=>{
+    fetch("/get_result")
+    .then(r=>r.json())
+    .then(d=>{
+        gender.innerText="Gender: "+(d.gender||"-");
+        age.innerText="Age: "+(d.age||"-");
+        mood.innerText="Mood: "+(d.mood||"-");
+    });
+},1500);
+</script>
+
+{% endblock %}

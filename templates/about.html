@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+:root{
+    --green:#1f4f3a;
+    --neon:#c6ff00;
+    --soft:#f4f9f7;
+    --dark:#16382b;
+}
+
+/* ===== GLOBAL ===== */
+.about-wrap{background:var(--soft);}
+.section{padding:90px 60px;}
+h1{font-size:46px;color:var(--green);}
+h2{font-size:34px;color:var(--green);}
+p{color:#555;line-height:1.75;font-size:16px}
+
+/* ===== HERO ===== */
+.about-hero{
+    background:white;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:60px;
+    align-items:center;
+    padding:100px 70px;
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 16px;
+    border-radius:20px;
+    background:#eafff2;
+    color:var(--green);
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.hero-img{
+    position:relative;
+}
+
+.hero-img img{
+    width:100%;
+    border-radius:30px;
+    box-shadow:0 30px 70px rgba(0,0,0,0.2);
+}
+
+/* ===== STRIP ===== */
+.strip{
+    background:var(--green);
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:space-around;
+    font-weight:500;
+}
+
+/* ===== CARDS ===== */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:35px;
+    margin-top:55px;
+}
+
+.card{
+    background:white;
+    padding:40px 30px;
+    border-radius:28px;
+    box-shadow:0 22px 50px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.card:hover{transform:translateY(-12px);}
+.card span{font-size:44px}
+
+/* ===== STATS ===== */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+    margin-top:60px;
+    text-align:center;
+}
+
+.stat{
+    background:linear-gradient(135deg,#2ecc71,#1f4f3a);
+    color:white;
+    padding:35px;
+    border-radius:24px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.25);
+}
+
+.stat h3{font-size:34px}
+
+/* ===== TEAM ===== */
+.team img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    border:4px solid var(--neon);
+    margin-bottom:15px;
+}
+
+/* ===== CTA ===== */
+.cta{
+    background:linear-gradient(135deg,var(--green),var(--dark));
+    color:white;
+    text-align:center;
+    padding:80px 40px;
+}
+
+.cta button{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:var(--neon);
+    color:#000;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:20px;
+}
+</style>
+
+<div class="about-wrap">
+
+<!-- HERO -->
+<section class="about-hero">
+    <div>
+        <span class="badge">🚀 About AI Vision</span>
+        <h1>Empowering Human Understanding with AI Vision</h1>
+        <p>
+            AI Vision is a modern computer vision platform designed to analyze
+            <strong>gender, age group, and emotional state</strong> in real time
+            using advanced deep learning and facial analysis techniques.
+        </p>
+        <p>
+            Built for innovation, accuracy, and ethical AI deployment, our system
+            bridges the gap between human behavior and intelligent systems.
+        </p>
+    </div>
+
+    <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978">
+    </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+    <div>🤖 Computer Vision</div>
+    <div>🧠 Deep Learning</div>
+    <div>📊 Real-Time Analytics</div>
+    <div>🔐 Ethical AI</div>
+</div>
+
+<!-- MISSION -->
+<section class="section">
+    <h2>Our Mission</h2>
+    <div class="grid">
+        <div class="card"><span>🎯</span><h3>Purpose</h3><p>Create AI that understands people responsibly.</p></div>
+        <div class="card"><span>⚡</span><h3>Performance</h3><p>Deliver fast and accurate real-time predictions.</p></div>
+        <div class="card"><span>🌍</span><h3>Impact</h3><p>Support healthcare, education, and smart systems.</p></div>
+    </div>
+</section>
+
+<!-- GOALS -->
+<section class="section" style="background:#fff9f0;">
+    <h2>Our Goals</h2>
+    <div class="grid">
+        <div class="card"><span>📈</span><h3>Accuracy</h3><p>Continuously improve AI models.</p></div>
+        <div class="card"><span>🔐</span><h3>Privacy</h3><p>Privacy-first and ethical AI practices.</p></div>
+        <div class="card"><span>🚀</span><h3>Scalability</h3><p>Enterprise-ready vision solutions.</p></div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section">
+    <h2>Achievements</h2>
+    <div class="grid">
+        <div class="card"><span>🏆</span><p>Top-rated academic AI project</p></div>
+        <div class="card"><span>💼</span><p>Portfolio-grade industry demo</p></div>
+        <div class="card"><span>🎓</span><p>Final-year engineering project</p></div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="section" style="background:#eef6f1;">
+    <h2>Our Impact</h2>
+    <div class="stats">
+        <div class="stat"><h3>5K+</h3><p style="color: white;">Predictions</p></div>
+        <div class="stat"><h3>95%</h3><p style="color: white;">Accuracy</p></div>
+        <div class="stat"><h3>15+</h3><p style="color: white;">Use Cases</p></div>
+        <div class="stat"><h3>100%</h3><p style="color: white;">Open Source</p></div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="section">
+    <h2>Leadership Team</h2>
+    <div class="grid team">
+        <div class="card">
+            <img src="https://via.placeholder.com/100">
+            <h3>Founder</h3>
+            <p>AI Engineer & Full Stack Developer</p>
+        </div>
+        <div class="card">
+            <img src="https://via.placeholder.com/100">
+            <h3>Co-Founder</h3>
+            <p>Computer Vision Specialist</p>
+        </div>
+        <div class="card">
+            <img src="https://via.placeholder.com/100">
+            <h3>Co-Founder</h3>
+            <p>ML Research & Deployment</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2 style="color: white;">Ready to Explore AI Vision?</h2>
+    <p style="color: rgb(214, 212, 212);">Experience real-time human insight powered by AI.</p>
+    <button onclick="location.href='/'">Try Live Demo</button>
+</section>
+
+</div>
+
+{% endblock %}

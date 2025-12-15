@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Vision App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+    /* ================= THEME ================= */
+    :root {
+        --primary: #1f4f3a;
+        --dark: #141414;
+        --muted: #a0a0a0;
+        --accent: #ff9f1c;
+        --light-bg: #f6f8f7;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--light-bg);
+        color: #222;
+    }
+
+    /* ================= NAVBAR ================= */
+    nav {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        padding: 18px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .brand h2 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: 0.5px;
+    }
+
+    .brand span {
+        font-size: 12px;
+        color: #d0d0d0;
+        display: block;
+        margin-top: 2px;
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        margin-left: 26px;
+        font-weight: 500;
+        font-size: 15px;
+        position: relative;
+        transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 0;
+        height: 2px;
+        background: var(--accent);
+        transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+        color: var(--accent);
+    }
+
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+
+    /* ================= CONTENT ================= */
+    .container {
+        padding: 0;
+        min-height: 70vh;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+        background: #0f172a;
+        color: #cbd5e1;
+        padding: 70px 50px 25px;
+        margin-top: 80px;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 40px;
+        margin-bottom: 35px;
+    }
+
+    footer h3 {
+        color: #ffffff;
+        margin-bottom: 18px;
+        font-size: 18px;
+        position: relative;
+    }
+
+    footer h3::after {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 3px;
+        background: var(--accent);
+        margin-top: 6px;
+        border-radius: 3px;
+    }
+
+    footer p, footer a {
+        font-size: 14px;
+        color: #9ca3af;
+        line-height: 1.7;
+        text-decoration: none;
+    }
+
+    footer a:hover {
+        color: var(--accent);
+    }
+
+    .footer-social a {
+        font-size: 20px;
+        margin-right: 14px;
+        color: var(--accent);
+        transition: transform 0.3s ease;
+    }
+
+    .footer-social a:hover {
+        transform: translateY(-4px) scale(1.1);
+    }
+
+    .footer-bottom {
+        border-top: 1px solid #1e293b;
+        text-align: center;
+        padding-top: 18px;
+        font-size: 13px;
+        color: #94a3b8;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+        nav {
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .nav-links a {
+            margin-left: 15px;
+            margin-right: 15px;
+        }
+
+        footer {
+            padding: 60px 25px 25px;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="brand">
+        <h2>AI Vision</h2>
+        <span>Smart Computer Vision Solutions</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+
+        <!-- ABOUT -->
+        <div>
+            <h3>About AI Vision</h3>
+            <p>
+                AI Vision is an advanced computer vision platform that
+                analyzes facial attributes such as age, gender, and emotions
+                in real time using AI and deep learning technologies.
+            </p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="/">Home</a></p>
+            <p><a href="/about">About Us</a></p>
+            <p><a href="/contact">Contact</a></p>
+        </div>
+
+        <!-- CONTACT -->
+        <div>
+            <h3>Contact Info</h3>
+            <p><i class="bi bi-envelope"></i> contact@edmo.ai</p>
+            <p><i class="bi bi-telephone"></i> +91-XXXXXXXXXX</p>
+            <p><i class="bi bi-geo-alt"></i> Kolkata, India</p>
+        </div>
+
+        <!-- SOCIAL -->
+        <div>
+            <h3>Connect With Us</h3>
+            <div class="footer-social">
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+                <a href="#"><i class="bi bi-youtube"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Edmo Technologies. All Rights Reserved. | Built with AI & Computer Vision
+    </div>
+</footer>
+
+</body>
+</html>
